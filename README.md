@@ -1,26 +1,33 @@
-> **本仓库说明（镜像备份，非原创发布）**
+替换 1 处 替换 1 处 替换 1 处 替换 1 处 替换 1 处 替换 1 处 > **本仓库说明（上游 MIT 修改版，非官方发布）**
 >
-> 源码来自上游 [weibaohui/dsh-sync](https://github.com/weibaohui/dsh-sync) 的 `main` 分支（MIT 许可，见 LICENSE），
-> 对应上游提交 `564b12d`（Dec 14, 2026，"fix: adapt sync API authentication to newer DSH hosts (#19)"）。
+> 源码来自上游 [weibaohui/dsh-sync](https://github.com/weibaohui/dsh-sync) 的 `main` 分支（MIT 许可，见 LICENSE，
+> 版权归原作者 weibaohui），对应上游提交 `564b12d`（Dec 14, 2026，"fix: adapt sync API authentication to newer DSH hosts (#19)"）。
+> 本仓库是在其基础上重命名并适配的修改版，**与上游作者无隶属关系，不是官方发行版**。
 >
-> **为什么要有这个镜像**：npm 上最新仍是 0.4.12（2026-11-18 发布），不含该修复；
+> **为什么要有这个修改版**：npm 上最新仍是 0.4.12（2026-11-18 发布），不含该修复；
 > 在 dsh 0.3.0-rc.4 上运行时，0.4.12 会调用宿主已移除的 `ctx.connection.requestRejection` 并抛 TypeError，
 > 被兜底 catch 转成 HTTP 400，表现为设置页「同步」显示“状态读取失败 · HTTP 400”。
 > 本版本已包含上游修复（`auth: 'required'` + handler 接收已准入的 `peer`，旧宿主仍回退 `requestRejection`）。
 >
-> **安装**（私有仓库，需本机已有 GitHub 凭据）：
+> **包名**：`@thaoba/dsh-sync-fixed`，版本 `0.4.12-fix.2`。改名是为了避免与 npm 上上游的 `@weibaohui/dsh-sync`
+> 混淆；上游发布含该修复的版本后，建议切回上游 npm 包。
+>
+> **安装**（公开仓库）：
+>
 > ```bash
+> # 无 git 环境：用 tarball 地址
+> dsh plugin --profile desktop add https://codeload.github.com/thaoba/dsh-sync-fixed/tar.gz/refs/heads/main
+> # 有 git 环境：用仓库简写
 > dsh plugin --profile desktop add github:Thaoba/dsh-sync-fixed
 > ```
->
-> 版本号加了 `-fix.1` 后缀，用于和 npm 上的 0.4.12 区分；上游发版后建议切回 npm 包。
 
 ---
 
-# @weibaohui/dsh-sync
+# @thaoba/dsh-sync-fixed
+
+上游项目：[@weibaohui/dsh-sync](https://github.com/weibaohui/dsh-sync)（MIT）
 
 [![DSH plugin](https://img.shields.io/badge/dsh-plugin-green)](https://github.com/topics/dsh-plugin)
-[![npm version](https://img.shields.io/npm/v/@weibaohui/dsh-sync)](https://www.npmjs.com/package/@weibaohui/dsh-sync)
 
 **多机同步插件**：让多台机器上的 dsh 通过一个私有 Git 仓库（GitCode / GitHub / GitLab / Gitee / 自建，0.4.5 起）保持一致——技能、会话、设置、插件清单都能同步。除 Git 完整同步外，还支持 **WebDAV** 与 **本地文件夹** 两种纯备份协议，各协议一个页签一个开关。
 
@@ -59,10 +66,13 @@
 ## 安装
 
 ```bash
-dsh plugin --profile web add @weibaohui/dsh-sync -w
+# 无 git 环境（Windows 未装 git）：用 tarball 地址
+dsh plugin --profile desktop add https://codeload.github.com/thaoba/dsh-sync-fixed/tar.gz/refs/heads/main
+# 有 git 环境：用仓库简写
+dsh plugin --profile desktop add github:Thaoba/dsh-sync-fixed
 ```
 
-装完重启 `dsh web` 即生效。
+装完重启 `dsh` 即生效。本包未发布到 npm，`@weibaohui/dsh-sync` 是上游包名，装它拿到的是上游 0.4.12（不含本仓库的修复）。
 
 ## 本地打包与测试
 
@@ -72,8 +82,8 @@ dsh plugin --profile web add @weibaohui/dsh-sync -w
 npm run check          # 语法检查（src + client）
 npm test               # 离线测试 82 项
 npm run build:client   # 改了 client/index.js 必须先重建，否则打进去的是旧界面
-npm pack               # → weibaohui-dsh-sync-<version>.tgz
-tar -tzf weibaohui-dsh-sync-0.4.8.tgz   # 应只含 src/、client/、cordis.patch.yml、package.json、README.md
+npm pack               # → thaoba-dsh-sync-fixed-<version>.tgz
+tar -tzf thaoba-dsh-sync-fixed-0.4.12-fix.2.tgz   # 应只含 src/、client/、cordis.patch.yml、package.json、README.md
 ```
 
 发布时 `npm publish` 会自动跑 `prepublishOnly`（build:client + check + test），无需手工前置。
@@ -83,9 +93,9 @@ tar -tzf weibaohui-dsh-sync-0.4.8.tgz   # 应只含 src/、client/、cordis.patc
 Desktop 的 profile 名是 `desktop`；**先完全退出 Desktop**（profile 的 `package.json` 有文件锁）：
 
 ```bash
-dsh plugin --profile desktop add file:C:\path\to\weibaohui-dsh-sync-0.4.8.tgz
-# 或从 npm 装发布版：dsh plugin --profile desktop add @weibaohui/dsh-sync -w
-# 普通 web profile：dsh plugin --profile web add @weibaohui/dsh-sync -w
+dsh plugin --profile desktop add file:C:\path\to\thaoba-dsh-sync-fixed-0.4.12-fix.2.tgz
+# 或直接从 GitHub 装：dsh plugin --profile desktop add https://codeload.github.com/thaoba/dsh-sync-fixed/tar.gz/refs/heads/main
+# 普通 web profile：dsh plugin --profile web add <上面的 tarball 地址> -w
 ```
 
 装完重启即生效。若只想跑一次端到端、不碰真实 profile，可用仓库内脚手架

@@ -2,7 +2,7 @@
  * Regenerate with: npm run build:client
  */
 window.__ModuleLoader__.load({
-  id: "@weibaohui/dsh-sync",
+  id: "@thaoba/dsh-sync-fixed",
   factory: (require) => {
     var module = { exports: {} }
     var exports = module.exports
@@ -1306,7 +1306,7 @@ window.__ModuleLoader__.load({
 
     // ── Plugin plane contract ────────────────────────────────────────────────
 
-    const CLIENT_NAME = '@weibaohui/dsh-sync'
+    const CLIENT_NAME = '@thaoba/dsh-sync-fixed'
 
     module.exports = {
       name: CLIENT_NAME,

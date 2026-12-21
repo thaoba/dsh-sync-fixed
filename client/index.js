@@ -1296,7 +1296,7 @@ function SettingsSlotComponent(props) {
 
 // ── Plugin plane contract ────────────────────────────────────────────────
 
-const CLIENT_NAME = '@weibaohui/dsh-sync'
+const CLIENT_NAME = '@thaoba/dsh-sync-fixed'
 
 module.exports = {
   name: CLIENT_NAME,
